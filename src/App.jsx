@@ -50,7 +50,11 @@ export default function App() {
   }
 
   if (!data) {
-    return <div className="message">Loading Excalidraw drawing...</div>;
+    return (
+      <div className="message">
+        Loading Excalidraw drawing...
+      </div>
+    );
   }
 
   return (
@@ -58,6 +62,11 @@ export default function App() {
       <Excalidraw
         initialData={data}
         viewModeEnabled={true}
+        ui={{
+          disabled: {
+            minimap: false,
+          },
+        }}
       />
     </div>
   );
