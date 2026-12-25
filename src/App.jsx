@@ -72,8 +72,14 @@ export default function App() {
   return (
     <div className="viewer">
       {!hasFile && (
+        <div>
         <div className="no-file-label">
-          No File Chosen
+          No File Chosen 
+          Please Visit https://github.com/pavanpadavala2005?tab=repositories
+        </div>
+        <div>
+          to Select Any Repository
+        </div>
         </div>
       )}
 
