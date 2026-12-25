@@ -7,13 +7,15 @@ import "./App.css";
 export default function App() {
   const [data, setData] = useState(null);
   const [error, setError] = useState("");
+  const [hasFile, setHasFile] = useState(false);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const fileUrl = params.get("file");
 
+    // No file provided: show blank Excalidraw
     if (!fileUrl) {
-      setError("No Excalidraw file URL provided.");
+      setHasFile(false);
       return;
     }
 
@@ -21,6 +23,8 @@ export default function App() {
       setError("Only public GitHub raw file URLs are supported.");
       return;
     }
+
+    setHasFile(true);
 
     fetch(fileUrl)
       .then((response) => {
@@ -49,7 +53,7 @@ export default function App() {
     );
   }
 
-  if (!data) {
+  if (hasFile && !data) {
     return (
       <div className="message">
         Loading Excalidraw drawing...
@@ -59,9 +63,15 @@ export default function App() {
 
   return (
     <div className="viewer">
+      {!hasFile && (
+        <div className="no-file-label">
+          No File Chosen
+        </div>
+      )}
+
       <Excalidraw
-        initialData={data}
-        viewModeEnabled={true}
+        initialData={data || { elements: [], appState: {}, files: {} }}
+        viewModeEnabled={hasFile}
         ui={{
           disabled: {
             minimap: false,
