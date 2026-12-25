@@ -13,9 +13,7 @@ export default function App() {
     const params = new URLSearchParams(window.location.search);
     const fileUrl = params.get("file");
 
-    // No file provided: show blank Excalidraw
     if (!fileUrl) {
-      setHasFile(false);
       return;
     }
 
@@ -61,6 +59,16 @@ export default function App() {
     );
   }
 
+  // Force minimap enabled
+  const initialData = {
+    elements: data?.elements || [],
+    files: data?.files || {},
+    appState: {
+      ...(data?.appState || {}),
+      minimapEnabled: true,
+    },
+  };
+
   return (
     <div className="viewer">
       {!hasFile && (
@@ -70,13 +78,8 @@ export default function App() {
       )}
 
       <Excalidraw
-        initialData={data || { elements: [], appState: {}, files: {} }}
+        initialData={initialData}
         viewModeEnabled={hasFile}
-        ui={{
-          disabled: {
-            minimap: false,
-          },
-        }}
       />
     </div>
   );
